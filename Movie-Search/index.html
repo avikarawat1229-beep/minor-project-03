@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moviola - Movie Search</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: '#E50913',
+            darkBg: '#111827',
+            darkCard: '#18181c',
+            lightBg: '#f4f4f6',
+            lightCard: '#ffffff',
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-slate-100 text-slate-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+  <!-- Vertical Sidebar -->
+  <aside
+    class="hidden md:flex fixed top-0 left-0 pt-24 py-5 w-16 h-full bg-white dark:bg-black/60 flex-col gap-8 items-center z-50 backdrop-blur-md shadow-md">
+    <a href="#" class="text-black dark:text-gray-100 hover:text-brand dark:hover:text-brand transition-colors"><i data-lucide="search" class="w-6 h-6"></i></a>
+    <a href="#" class="text-gray-700 dark:text-gray-400"><i data-lucide="home" class="w-6 h-6"></i></a>
+    <a href="#" class="text-black dark:text-gray-100 hover:text-brand dark:hover:text-brand transition-colors"><i data-lucide="users" class="w-6 h-6"></i></a>
+    <a href="#" class="text-black dark:text-gray-100 hover:text-brand dark:hover:text-brand transition-colors"><i data-lucide="tv" class="w-6 h-6"></i></a>
+    <a href="#" class="text-black dark:text-gray-100 hover:text-brand dark:hover:text-brand transition-colors"><i data-lucide="bookmark"
+        class="w-6 h-6"></i></a>
+    <a href="#" class="text-black dark:text-gray-100 hover:text-brand dark:hover:text-brand transition-colors"><i data-lucide="shopping-cart"
+        class="w-6 h-6"></i></a>
+  </aside>
+
+
+  <div class="md:pl-16 min-h-screen flex flex-col">
+    <header
+      class="flex items-center gap-10 w-full bg-white dark:bg-black/60 pl-14 backdrop-blur-md border-b border-gray-100/20 shadow-md">
+      <h1 class="text-3xl font-extrabold p-5 cursor-pointer tracking-wider text-indigo-500">Moviola</h1>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium font-mono">
+        <a href="#" class="text-gray-700 dark:text-gray-300">Home</a>
+        <a href="#" class="text-black dark:text-gray-400 hover:text-brand transition-colors dark:hover:text-brand transition-colors">Movies</a>
+        <a href="#" class="text-black dark:text-gray-400 hover:text-brand transition-colors dark:hover:text-brand transition-colors">Series</a>
+        <a href="#" class="text-black dark:text-gray-400 hover:text-brand transition-colors dark:hover:text-brand transition-colors">Popular</a>
+        <a href="#" class="text-black dark:text-gray-400 hover:text-brand transition-colors dark:hover:text-brand transition-colors">Trends</a>
+      </nav>
+
+      <div class="relative flex-1 max-w-xs md:max-w-md mx-4">
+        <input type="text" id="search-input" placeholder="Search movies..."
+          class="w-full bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white pl-10 pr-4 py-2 rounded-full text-sm outline-none border border-transparent focus:border-brand transition-all shadow-inner" />
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-2.5"></i>
+      </div>
+
+      <div class="flex items-center gap-10 ml-auto px-10">
+        <button id="theme-toggle"
+          class="relative w-16 h-9 bg-gray-700 flex justify-between items-center rounded-full p-1 dark:bg-gray-700">
+          <i data-lucide="sun" class="w-4 h-4 text-amber-400 z-10"></i>
+          <i data-lucide="moon" class="w-4 h-4 text-indigo-400 z-10"></i>
+          <span id="toggle-dot"
+            class="absolute w-6 h-6 bg-white rounded-full left-1 z-20 dark:translate-x-8 duration-300 transiton-ease"></span>
+        </button>
+
+        <div class="cursor-pointer">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=hell" alt=""
+            class="w-9 h-9 rounded-full bg-gray-700 border border-brand " />
+          <span class="text-sm text-black dark:text-white font-medium hidden sm:block">Profile</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400"></i>
+        </div>
+      </div>
+
+    </header>
+
+    <main id="main-content" class="w-full max-w-7xl mx-auto ">
+      <section id="search-results-section" class="hidden mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <button id="close-search-btn" class="text-sm text-brand font-semibold hover:underline cursor-pointer">Clear Search ✕</button>
+        </div>
+
+        <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"></div>
+      </section> 
+
+      <section id="hero-banner"
+        class="relative h-[450px] md:h-[550px] rounded-3xl bg-gray-200 dark:bg-gray-800 border border-white/10 overflow-hidden shadow-2xl rounded-3xl">
+        <img id="hero-bg" src="" alt="Featured Movie"
+          class="absolute inset-0 w-full h-full object-top object-cover opacity-0 transition-opacity duration-700" />
+
+        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent"></div>
+
+        <!-- content details -->
+        <div class="relative z-10 h-full flex flex-col justify-end p-8 md:p-12 gap-4">
+
+          <h2 id="hero-title" class="text-3xl md:text-5xl font-black text-white tracking-tight drop-shadow-md"></h2>
+          <p id="hero-overview" class="text-gray-300 text-sm md:text-base line-clamp-3 drop-shadow"></p>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button id="hero-play-btn"
+              class="flex items-center gap-2 bg-brand hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-brand/40 transition-all duration-300 hover:-translate-y-0.5 transform active:translate-y-0">
+              <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+              <span>Watch Trailer</span>
+            </button>
+
+            <!-- More Info Button -->
+            <button
+              class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-medium px-5 py-3 rounded-xl border border-white/10 transition-all duration-300">
+              <i data-lucide="info" class="w-5 h-5"></i>
+              <span class="hidden sm:inline">Details</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <div>
+          <h3 class="text-xl font-bold mb-4 tracking-wide text-gray-900 dark:text-white">New Releases</h3>
+          <div id="new-releases" class="flex items-center gap-5 pb-4 overflow-x-auto no-scrollbar ">
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-4 tracking-wide text-gray-900 dark:text-white">Top Rated Movies</h3>
+          <div id="top-rated" class="flex items-center gap-5 overflow-x-auto no-scrollbar"></div>
+        </div>
+      </section>
+    </main>
+
+   <div id="trailer-modal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
+  <div class="relative w-full max-w-3xl aspect-video">
+    <button id="close-trailer-btn" class="absolute -top-10 right-0 text-white text-2xl">✕</button>
+    <div id="trailer-container" class="w-full h-full"></div>
+  </div>
+</div>
+
+    <script type="module" src="api.js"> </script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
