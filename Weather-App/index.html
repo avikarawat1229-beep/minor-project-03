@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+  class="bg-gradient-to-br from-slate-900 via-indigo-950 to slate-950 min-h-screen text-white flex items-center justify-center">
+  <div class=" max-w-4xl border border-white/20 backdrop-blur-md shadow-2xl w-full p-5 rounded-3xl bg-white/10">
+    <div class="flex items-center justify-between mb-6 gap-4">
+      <h1 class="font-bold text-xl tracking-wider sm:block.">Weather Forecast</h1>
+      <div>
+        <input type="text" id="city-input" placeholder="Search City..."
+          class="w-full bg-slate-800/60 border border-white/60 px-5 py-2 text-sm focus:border-indigo-400 backdrop-blur-sm rounded-xl transition-all" />
+      </div>
+    </div>
+
+    <div id="weather-result" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- <div class="col-span-full text-center py-12 text-slate-400">
+      </div> -->
+    </div>
+  </div>
+
+  <script src="https://unpkg.com"></script>
+  <script type="module" src="./js/api.js"></script>
+  <script type="module" src="./js/domRenderer.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
